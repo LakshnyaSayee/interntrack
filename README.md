@@ -145,6 +145,6 @@ The initial codebase was generated with Claude (Anthropic).
 
 | # | Task | How Code0 helped | What I verified myself | Outcome |
 | --- | --- | --- | --- | --- |
-| 1 | _to fill_ | | | |
+| 1 | Understanding how an update request is processed | Traced PUT /api/applications/:id through the routes, auth middleware, controller and error handler | Checked the files and ran the API tests; found the answer had left out express.json, which parses the request body | Understood the full request flow, including the ownership check |
 | 2 | _to fill_ | | | |
 | 3 | _to fill_ | | | |
