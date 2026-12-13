@@ -144,7 +144,5 @@ The initial codebase was generated with Claude (Anthropic).
 <!-- FILL IN with 3–5 things you actually did in Code0, then delete this comment. -->
 
 | # | Task | How Code0 helped | What I verified myself | Outcome |
-| --- | --- | --- | --- | --- |
-| 1 | Understanding how an update request is processed | Traced PUT /api/applications/:id through the routes, auth middleware, controller and error handler | Checked the files and ran the API tests; found the answer had left out express.json, which parses the request body | Understood the full request flow, including the ownership check |
-| 2 | Adding a sort option | Planned and implemented "Newest applied" and "Nearest deadline" sorting in the API and dashboard | [what you actually tested and anything you fixed] | [the final result] |
-| 3 | _to fill_ | | | |
+| 1 | Understanding how an update request is processed | Traced PUT /api/applications/:id through the routes, auth middleware, controller and error handler | Compared the answer with the code and found it had left out express.json, which parses the request body | Understood the request flow, including the ownership check |
+| 2 | Testing search by role | Wrote an API test that searches by role | Ran npm test: all 12 tests pass | Search by role is now covered by an automated test |
