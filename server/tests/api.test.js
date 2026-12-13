@@ -107,6 +107,16 @@ test('bad ids, bad JSON and unknown routes give clean errors', async () => {
   await api.get('/api/nothing').expect(404);
 });
 
+test('search by role finds matching applications', async () => {
+  await api.post('/api/applications').set(auth(token)).send({ company: 'B', role: 'Data Scientist' }).expect(201);
+  const found = await api.get('/api/applications?search=data scientist').set(auth(token)).expect(200);
+  assert.equal(found.body.length, 1);
+  assert.equal(found.body[0].role, 'Data Scientist');
+
+  const none = await api.get('/api/applications?search=astronaut').set(auth(token)).expect(200);
+  assert.equal(none.body.length, 0);
+});
+
 test('delete removes the application', async () => {
   await api.delete(`/api/applications/${id}`).set(auth(token)).expect(204);
   await api.delete(`/api/applications/${id}`).set(auth(token)).expect(404);
