@@ -17,6 +17,7 @@ notes for every application in one private dashboard.
 - Each user can only see and change their own data
 - Validation in the browser and on the server, with readable error messages
 - Works on desktop and mobile
+- Sort by newest application or nearest deadline
 
 **Main workflow:** sign up → add an application → update its status as you progress → filter or
 search to find what needs attention.
@@ -145,3 +146,4 @@ The initial codebase was generated with Claude (Anthropic).
 | --- | --- | --- | --- | --- |
 | 1 | Understanding how an update request is processed | Traced PUT /api/applications/:id through the routes, auth middleware, controller and error handler | Compared the answer with the code and found it had left out express.json, which parses the request body | Understood the request flow, including the ownership check |
 | 2 | Testing search by role | Wrote an API test that searches by role | Ran npm test: all 12 tests pass | Search by role is now covered by an automated test |
+| 3 | Adding a sort option | Added "Newest applied" and "Nearest deadline" sorting to the API and dashboard | Ran npm test and tried both options with entries with and without deadlines | Applications can be sorted by applied date or nearest deadline, with undated ones last |
