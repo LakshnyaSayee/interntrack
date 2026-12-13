@@ -12,7 +12,7 @@ function pickFields(body = {}) {
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export async function list(req, res) {
-  const { status, search } = req.query;
+  const { status, search, sort } = req.query;
   const filter = { owner: req.userId };
 
   if (STATUSES.includes(status)) filter.status = status;
@@ -21,7 +21,15 @@ export async function list(req, res) {
     filter.$or = [{ company: pattern }, { role: pattern }];
   }
 
-  res.json(await Application.find(filter).sort({ appliedOn: -1, createdAt: -1 }));
+  const applications = await Application.find(filter).sort({ appliedOn: -1, createdAt: -1 });
+
+  if (sort === 'deadline') {
+    // MongoDB would put empty deadlines first, so order these in JavaScript.
+    const time = (app) => app.deadline?.getTime() ?? Number.MAX_SAFE_INTEGER;
+    applications.sort((a, b) => time(a) - time(b));
+  }
+
+  res.json(applications);
 }
 
 export async function stats(req, res) {

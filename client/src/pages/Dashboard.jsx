@@ -10,6 +10,7 @@ export default function Dashboard({ user, onLogout }) {
   const [stats, setStats] = useState(null);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
+  const [sort, setSort] = useState('newest');
   const [editing, setEditing] = useState(null); // the application being edited
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -18,7 +19,7 @@ export default function Dashboard({ user, onLogout }) {
   const refresh = useCallback(async () => {
     const id = ++latestRequest.current;
     try {
-      const query = new URLSearchParams({ search, status });
+      const query = new URLSearchParams({ search, status, sort });
       const [list, summary] = await Promise.all([
         request(`/applications?${query}`),
         request('/applications/stats'),
@@ -33,7 +34,7 @@ export default function Dashboard({ user, onLogout }) {
     } finally {
       if (id === latestRequest.current) setLoading(false);
     }
-  }, [search, status]);
+  }, [search, status, sort]);
 
   useEffect(() => {
     refresh();
@@ -103,6 +104,10 @@ export default function Dashboard({ user, onLogout }) {
               {STATUSES.map((s) => (
                 <option key={s}>{s}</option>
               ))}
+            </select>
+            <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="newest">Newest applied</option>
+              <option value="deadline">Nearest deadline</option>
             </select>
           </div>
 
